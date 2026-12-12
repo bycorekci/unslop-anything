@@ -120,9 +120,6 @@ test("record --check without a record, an unknown option, and a missing target a
     assert.strictEqual(flagAsFile.status, 1);
     assert.match(flagAsFile.stderr, /^Missing value for --file\. Pass the path of the wiring record\./);
   });
-});
-
-test("record on a folder without supported source files records nothing (issue #1356)", () => {
   withProject({ "src/README.md": "# notes\n" }, (root) => {
     const result = run(root, ["src"]);
     assert.strictEqual(result.status, 1);
