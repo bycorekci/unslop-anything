@@ -1109,11 +1109,17 @@ test("heavy-weight flags SwiftUI .weight(.black), UIKit UIFont.Weight.black, and
     ['Text("Orders").font(.largeTitle.weight(.black))', "Orders.swift"],
     ["label.font = .systemFont(ofSize: 34, weight: UIFont.Weight.black)", "Orders.swift"],
     ['Text("Orders", fontWeight = FontWeight.W900)', "Orders.kt"],
+    // Issue #1627: Compose also builds a weight from a number.
+    ['Text("Orders", fontWeight = FontWeight(900))', "Orders.kt"],
+    ['Text("Orders", fontWeight = FontWeight(weight = 900))', "Orders.kt"],
   ]) assert.ok(flags("heavy-weight", src, file), src);
   for (const [src, file] of [
     ['Text("Orders").font(.title.weight(.bold))', "Orders.swift"],
     ['Text("Orders").font(.title.weight(.heavy))', "Orders.swift"],
     ['Text("Orders", fontWeight = FontWeight.W800)', "Orders.kt"],
+    ['Text("Orders", fontWeight = FontWeight(700))', "Orders.kt"],
+    ['Text("Orders", fontWeight = FontWeight(800))', "Orders.kt"],
+    ['Text("Orders", fontWeight = FontWeight(weight = 800))', "Orders.kt"],
   ]) assert.ok(!flags("heavy-weight", src, file), src);
 });
 

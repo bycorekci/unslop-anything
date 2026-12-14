@@ -9340,7 +9340,8 @@ const rules = [
         web: markupWeight,
         css: cssWeight,
         swift: /\.fontWeight\(\s*\.black\s*\)|\.weight\(\s*\.black\s*\)|\bweight:\s*\.black\b|\b(?:UI)?Font\.Weight\.black\b/,
-        kotlin: /\bFontWeight\.(?:Black|W900)\b/,
+        // FontWeight(900) and FontWeight(weight = 900) are the same weight as Black (#1627).
+        kotlin: /\bFontWeight\.(?:Black|W900)\b|\bFontWeight\s*\(\s*(?:weight\s*=\s*)?900\s*\)/,
         dart: /\bFontWeight\.w900\b/,
         xml: /\bandroid:textFontWeight\s*=\s*["']900["']/,
       };
