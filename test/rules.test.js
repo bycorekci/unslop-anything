@@ -1398,6 +1398,7 @@ test("token-sprawl reads the weight in the font shorthand", () => {
   // bold counts as 700, and the shorthand shares its count with font-weight
   const mixed = sheet(["300 12px/1.4", "400 16px/1.5", "500 14px/1.4", "bold 14px/1"]) + ".a { font-weight: 600; }\n.b { font-weight: 650; }\n.c { font-weight: 800; }\n";
   assert.deepStrictEqual(linesFor("token-sprawl", mixed, "site.css"), [7]);
+  assert.deepStrictEqual(linesFor("token-sprawl", sheet(rows.map((r) => "normal " + r)), "site.css"), [7]);
   // six weights, a size-only shorthand and a system font keep it under the limit
   const quiet = sheet(rows.slice(0, 6)) + ".s { font: 16px/1.5 serif; }\n.m { font: menu; }\n";
   assert.deepStrictEqual(linesFor("token-sprawl", quiet, "site.css"), []);

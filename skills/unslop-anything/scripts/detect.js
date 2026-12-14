@@ -9414,7 +9414,7 @@ const rules = [
           if (face < faces.length && faces[face][0] <= m.index) continue;
           if (/^font$/i.test(m[1])) {
             // The font shorthand puts the weight before the size: font: italic 600 14px/1 system-ui
-            const short = /^(?:(?:italic|oblique|small-caps)\s+)*(\d{1,4}(?:\.\d+)?|bold)\s+[\d.]/i.exec(m[2].trim());
+            const short = /^(?:(?:italic|oblique|normal|small-caps)\s+)*(\d{1,4}(?:\.\d+)?|bold)\s+[\d.]/i.exec(m[2].trim());
             const weight = short ? (/^bold$/i.test(short[1]) ? 700 : Number(short[1])) : NaN;
             if (!(weight >= 1 && weight <= 1000)) continue;
             weights.add(weight);
