@@ -10137,6 +10137,12 @@ test("status-dot catches Tailwind arbitrary pixel sizes", () => {
   const dots = (src, file) => scanSource(src, file).filter((f) => f.rule === "status-dot").length;
   assert.ok(dots('<span className="w-[6px] h-[6px] rounded-full bg-emerald-400" />', "a.tsx") === 1);
   assert.ok(dots('<span className="size-[8px] rounded-full" />', "a.tsx") === 1);
+  // rem is read at 16px per rem, so these are the 8px and 6px dots
+  assert.strictEqual(dots('<span className="size-[0.5rem] rounded-full bg-emerald-500" />', "a.tsx"), 1);
+  assert.strictEqual(dots('<span className="h-[0.375rem] w-[0.375rem] rounded-full bg-emerald-500" />', "a.tsx"), 1);
+  // a larger rem circle and a rem spinner stay quiet
+  assert.strictEqual(dots('<span className="size-[2rem] rounded-full bg-emerald-500" />', "a.tsx"), 0);
+  assert.strictEqual(dots('<span className="size-[0.5rem] rounded-full animate-spin" />', "a.tsx"), 0);
 });
 
 test("status-dot stays quiet for larger round elements and non-round shapes", () => {
