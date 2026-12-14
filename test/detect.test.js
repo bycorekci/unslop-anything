@@ -12067,6 +12067,13 @@ test("fixed-text-size reads Kotlin fontScale = 1f, .dp.toSp() and setTextSize in
     ["val dp = 14.dp\nwith(LocalDensity.current) { dp.toSp() }\n", 2],
     ["TextView(context).apply {\n  setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f)\n}\n", 2],
     ["import android.util.TypedValue.COMPLEX_UNIT_PX\nlabel.setTextSize(COMPLEX_UNIT_PX, 14f)\n", 2],
+    // Issue #1643: points, millimetres and inches are fixed physical sizes too.
+    ["label.setTextSize(TypedValue.COMPLEX_UNIT_PT, 9f)\n", 1],
+    ["label.setTextSize(TypedValue.COMPLEX_UNIT_MM, 3f)\n", 1],
+    ["label.setTextSize(TypedValue.COMPLEX_UNIT_IN, 0.12f)\n", 1],
+    ["label.setTextSize(COMPLEX_UNIT_PT, 9f)\n", 1],
+    ["label.setTextSize(COMPLEX_UNIT_MM, 3f)\n", 1],
+    ["label.setTextSize(COMPLEX_UNIT_IN, 0.12f)\n", 1],
   ]) assert.deepStrictEqual(lines(src), [line], src);
   // Near misses: sp follows the user's text size setting, and a Density with
   // no fontScale pins nothing.
