@@ -4417,7 +4417,8 @@ const rules = [
           return properties;
         };
 
-        for (const m of matches(/\bboxShadow\s*:\s*\[/, code)) {
+        // The key may be quoted, like the string form (#1625).
+        for (const m of matches(/(?:\bboxShadow|(["'])boxShadow\1)\s*:\s*\[/, code)) {
           const close = closeIndex(code, m.index + m[0].length - 1);
           if (close < 0) continue;
           const arrayOpen = m.index + m[0].length - 1;

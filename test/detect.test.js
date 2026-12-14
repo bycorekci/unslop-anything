@@ -5893,6 +5893,16 @@ test("glow-shadow flags a React Native boxShadow array of objects with a glow co
     scanSource("const shadow = {\n  boxShadow: [\n    { offsetX: 0, offsetY: 0, blurRadius: 24, color: \"#7C3AED\" },\n  ],\n};\n", "a.ts").map((f) => [f.rule, f.line]),
     [["glow-shadow", 2]],
   );
+  // Issue #1625: a quoted key reads like the bare key.
+  for (const key of ['"boxShadow"', "'boxShadow'"]) {
+    assert.deepStrictEqual(
+      scanSource(`const s = { ${key}: [{ offsetX: 0, offsetY: 0, blurRadius: 24, color: "#8b5cf6" }] };\n`, "a.ts").map((f) => f.rule),
+      ["glow-shadow"],
+      key,
+    );
+    assert.deepStrictEqual(scanSource(`const s = { ${key}: [{ offsetX: 0, offsetY: 4, blurRadius: 12, color: "rgba(0, 0, 0, 0.1)" }] };\n`, "a.ts"), [], key);
+    assert.deepStrictEqual(scanSource(`const s = { ${key}: [{ offsetX: 0, offsetY: 0, blurRadius: 0, color: "#8b5cf6" }] };\n`, "a.ts"), [], key);
+  }
   // Quiet: a neutral color, no blur, and blurRadius 0 (a hard edge).
   assert.deepStrictEqual(scanSource(`const s = { boxShadow: [{ offsetX: 0, offsetY: 4, blurRadius: 12, color: "rgba(0, 0, 0, 0.15)" }] };\n`, "a.ts"), []);
   assert.deepStrictEqual(scanSource(`const s = { boxShadow: [{ offsetX: 0, offsetY: 0, color: "#7C3AED" }] };\n`, "a.ts"), []);
